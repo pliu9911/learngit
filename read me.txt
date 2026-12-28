@@ -1,4 +1,4 @@
-Git is a version control system.
+Git is a distributed version control system.
 Git is free software.
 
 疑难解答
@@ -73,3 +73,7 @@ Amend 不是“新增”，而是替换上一次提交，所以那次提交的�
 不确定上一次提交是什么。
 
 
+
+
+Q：gui中如何查看当前文件的状态和修改内容(不是历史文件)
+A: unstaged 和 staged 区分状态 ，上面黄色框的±号会显示差别
