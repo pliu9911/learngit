@@ -5,3 +5,71 @@ Git is free software.
 Q：输入git add readme.txt，得到错误：fatal: not a git repository (or any of the parent directories)。
 
 A：Git命令必须在Git仓库目录内执行（git init除外），在仓库目录外执行是没有意义的。
+
+
+回到最初gui界面有 , sign off , stage changed ,push是什么意思
+
+
+Q:在 Git GUI 主界面底部/右侧，这些按钮都是对应 Git 命令的快捷操作。逐个解释：
+
+A：1. Stage Changed（暂存所有改动）
+对应命令：相当于 git add . / 把所有已修改、新建、删除的文件放进暂存区。
+
+作用：把左边“Unstaged Changes”里的改动全部移到“Staged Changes”。
+
+注意：它是“全选暂存”。如果你只想提交某一个文件，不要点它，应该在列表里单独选中文件 → Stage。第一次提交前，点它之前先确认列表里没有大文件、缓存或敏感信息。
+
+2. Sign Off（签名确认）
+对应命令：git commit --signoff，提交时会在提交说明末尾自动加一行：
+
+text
+Signed-off-by: 你的名字 <你的邮箱>
+作用：表示你确认有权提交这份代码、愿意承担相应责任。很多开源项目（如 Linux 内核）要求这个格式，叫 DCO（Developer Certificate of Origin）。
+
+你要不要用：自己本地学习、个人仓库一般不用点。它不会影响普通提交，点了只是多一行签名。先填好 User Name / Email 后，不点也能正常 Commit。
+
+3. Push（推送到远程）
+对应命令：git push。
+
+作用：把本地已经 Commit 的版本上传到远程仓库（比如 GitHub）。
+
+现在能不能点：如果你还没配置远程仓库，点它可能弹窗问远程地址，或者报错。只是本地建仓库练习时，先不用点 Push，Commit 完本地就有历史了。
+
+以后要推到 GitHub 时，才需要先添加远程地址，再点 Push。
+
+顺带记住这几个配套按钮
+Rescan：刷新，相当于 git status，看你刚用鼠标建/改的文件。
+
+Commit：把暂存区内容正式保存成一个版本。
+
+Push：把本地提交传到远程。
+
+
+
+Q：gui 界面的 Amend last commit是？
+A：Amend last commit 对应命令 git commit --amend，意思是：修改最近一次提交，而不是新建一条提交
+    关键风险：改写历史
+Amend 不是“新增”，而是替换上一次提交，所以那次提交的哈希值会变。
+
+还没 Push 到远程：随便用，安全，常用。
+
+已经 Push 到远程：再用 Amend 会导致本地和远程历史不一致，之后要 git push --force 才能同步。
+如果仓库有别人协作，强制推送会打乱别人历史，不要随便用。
+
+
+
+适合：
+
+刚提交完，发现漏文件/说明写错，还没 push；
+
+想把“修个小错”并进上一次提交，保持历史干净。
+
+不适合：
+
+已经推送到共享仓库；
+
+想保留“第一次提交”和“修正提交”两条记录；
+
+不确定上一次提交是什么。
+
+
