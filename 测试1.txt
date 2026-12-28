@@ -1,0 +1,14 @@
+简单说：
+
+Stage Changed = 把改动放进“待提交区”（暂存区），还没形成版本。
+
+Commit = 把暂存区里的内容正式保存成一个版本，写进历史记录。
+
+对应 Git 的三层：
+
+text
+工作区（你鼠标改的文件）
+   ↓ Stage / Stage Changed
+暂存区（Staged Changes）
+   ↓ Commit
+Git 仓库历史（一个 commit）
