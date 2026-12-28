@@ -17,8 +17,17 @@ A: 操作步骤：
 
 
 Q: 如何回退
-A：在gitk中 历史版本中右键 然后点击Reset current branch here
- 确认后，关掉 gitk，回 Git GUI 点 Rescan
+A：在gitk中 历史版本中右键 然后点击Reset current branch here，
+点击hard模型
+ 确认后，关掉 gitk，回 Git GUI 点 Rescan.
+
+注释:点击Reset后会弹出 soft 、mixed 、hard三个选项，区别是hard是真正的时间倒流，前两个是篡改历史
+但是回不到过去.目前知道hard即可.
+
+Q如何恢复?
+A: 只要commit过的都可以恢复(应该有时间限制，似乎是90天)。这个gui没有简单的实现，可以用命令行.
+问过Agent，可以通过merge实现，具体 ->local merge->revision expression 然后把哈希粘进去(没有理解
+原理，暂时不推荐，虽然确实有效)
 
 
 
