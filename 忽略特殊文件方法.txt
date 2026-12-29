@@ -1,0 +1,35 @@
+有时候仓库中一些文件不能提交，比如密码，APIkey等，这就需要
+ .gitignore 文件， 用法很简单，就是把这个文件放到仓库根目录，
+这个文件里写上不想让git管理的文件名，那么就不会有相关文件的历史.
+
+ 注意: 1.gitignore文件本身是会被git管理的
+          2.gitignore 只对还没被 Git 跟踪的文件生效。
+如果某个文件之前已经提交过，后来才写进 .gitignore，Git 还是会继续跟踪它，需要额外从缓存里移除。
+
+
+
+
+例子：
+# Python:
+*.py[cod]
+*.so
+*.egg
+*.egg-info
+dist
+build
+
+这段 .gitignore 的意思是忽略 Python 运行/打包时自动生成的文件：
+
+# 这一行是注释.
+*.py[cod]：忽略所有 .pyc、.pyo、.pyd 文件
+[cod] 表示方括号里任意一个字母，比如 test.pyc、a.pyo、x.pyd
+
+*.so：忽略所有 .so 动态库文件
+
+*.egg：忽略所有 .egg 文件
+
+*.egg-info：忽略所有 .egg-info 结尾的文件或文件夹
+
+dist：忽略任何叫 dist 的文件夹或文件 ，不是匹配，而是就叫这个名字
+
+build：忽略任何叫 build 的文件夹或文件，不是匹配，而是就叫这个名字
