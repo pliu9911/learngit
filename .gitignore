@@ -1,0 +1,4 @@
+# 忽略APIkey ,注意不要写 APIkey，他不是完整的名字
+APIkey.txt
+
+ #进阶写法 忽略所有以 APIkey 开头的文件：APIkey* 
