@@ -1,0 +1,8 @@
+用git gui在github上建立远程仓库流程:
+1.在github上new一个仓库即可 .不要勾选 README、.gitignore、License，保持完全空仓库
+把本地仓库上传到github上：
+   1复制http地址(它是这个github仓库的地址)
+2.打开gui ，点击remote->add ，名字填orgin
+(不是必须，但是习惯填orgin,     origin 是本地给远程仓库起的一个“外号 / 别名”),
+                      location填刚才复制的地址 ，further action选什么也不做.
+  3. remote->push ，即可把本地备份到github
