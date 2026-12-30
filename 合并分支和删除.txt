@@ -1,0 +1,5 @@
+合并方法: 切换到master，点击 merge->local merge->test01->merge. 合并成功.
+这时候test01中的历史和文件在master分支也能显现
+
+
+删除分支： 切换到master->菜单 Branch → Delete...选中 test01 → Delete。
