@@ -1,0 +1,11 @@
+这是一个备份，因为test01分支有文档，在主分支看不到
+
+用gui建立分支：点击branch->create , 起名字如test01 。start revision选 revision expression 并填head。
+
+下面的选项选 NO ，取消fetch tracking branch的勾选，点击create即可建好分支.
+此时gui能看到 当前分支是test01. 
+
+分支隔离：在test01分支，随便建立一个文件比如"建立分支.txt"并提交. 然后切换到master分支，具体做法是: branch->checkout->
+local branch->master ,同样取消fetch tracking branch的勾选 ->checkout。
+     然后发现分支切回master. 这时候会发现文件夹中"建立分支.txt"不见了 ，在gui中浏览 master分支，会发现没有
+test01分支中新的历史 ，从而起到隔离作用
